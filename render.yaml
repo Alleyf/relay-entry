@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: relay-entry
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: node index.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SELFPROBE_MS
+        value: "0"
+      - key: WARM_POOL
+        value: "0"
+      # CONFIG_JSON: set manually in Render dashboard (contains secrets,
+      # never commit it). Value is in the secret env file delivered separately.
+      - key: CONFIG_JSON
+        sync: false
